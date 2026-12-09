@@ -7,9 +7,13 @@
   ],
   "license": "MIT",
   "author": "Amos Blomqvist",
+  "homepage": "https://github.com/amrevr/pi-interactive-subagents#readme",
+  "bugs": {
+    "url": "https://github.com/amrevr/pi-interactive-subagents/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/amosblomqvist/pi-interactive-subagents"
+    "url": "https://github.com/amrevr/pi-interactive-subagents.git"
   },
   "type": "module",
   "scripts": {

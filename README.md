@@ -1,5 +1,7 @@
 # pi-interactive-subagents
 
+**Maintained fork:** [amrevr/pi-interactive-subagents](https://github.com/amrevr/pi-interactive-subagents) is the canonical repository for this customized extension, issues, and development.
+
 Async subagents for [pi](https://github.com/badlogic/pi-mono), running in tmux panes. Spawn a sub-agent, keep working in the main session, and get the result steered back when it finishes. Fully non-blocking.
 
 **tmux-only fork.** See [Acknowledgements](#acknowledgements) for the upstream project, which also supports cmux, zellij, and WezTerm.
