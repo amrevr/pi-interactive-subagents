@@ -1365,6 +1365,18 @@ describe("subagent discovery", () => {
     );
   });
 
+  it("only exposes subagents_list when a visible profile exists", () => {
+    assert.deepEqual(testApi.listToolLoadout([]), { hiddenDeclarations: ["subagents_list"] });
+    assert.deepEqual(
+      testApi.listToolLoadout([{ name: "hidden", disableModelInvocation: true }]),
+      { hiddenDeclarations: ["subagents_list"] },
+    );
+    assert.deepEqual(
+      testApi.listToolLoadout([{ name: "visible", disableModelInvocation: false }]),
+      { hiddenDeclarations: [] },
+    );
+  });
+
   it("lists visible agents from discovery", async () => {
     await withIsolatedAgentEnv(async ({ projectAgentsDir }) => {
       writeAgentFile(

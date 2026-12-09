@@ -304,6 +304,12 @@ function parseAgentDefinition(content: string, fallbackName: string): AgentDefin
   };
 }
 
+function listToolLoadout(agents: ListedAgentDefinition[]) {
+  return {
+    hiddenDeclarations: agents.some((agent) => !agent.disableModelInvocation) ? [] : ["subagents_list"],
+  };
+}
+
 function discoverAgentDefinitions(): ListedAgentDefinition[] {
   const agents = new Map<string, ListedAgentDefinition>();
   const dirs: Array<{ path: string; source: AgentSource }> = [
@@ -1121,6 +1127,7 @@ function resolveResumeLaunchBehavior(): { autoExit: boolean; interactive: boolea
 
 export const __test__ = {
   borderLine,
+  listToolLoadout,
   getShellReadyDelayMs,
   renderSubagentWidgetLines,
   loadAgentDefaults,
@@ -1953,6 +1960,9 @@ export default function subagentsExtension(pi: ExtensionAPI) {
   pi.registerTool({
       name: "subagents_list",
       label: "List Subagents",
+      prepareLoadout() {
+        return listToolLoadout(discoverAgentDefinitions());
+      },
       description:
         "List all available subagent definitions. " +
         "Scans project-local .pi/agents/ and global ~/.pi/agent/agents/. " +
